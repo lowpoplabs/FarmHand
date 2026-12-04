@@ -8,7 +8,7 @@ using UnityEngine;
 
 namespace Oxide.Plugins
 {
-    [Info("Farm Hand", "LowPopLabs", "0.22.1")]
+    [Info("Farm Hand", "LowPopLabs", "0.22.2")]
     [Description("Hire a farm hand to look after your base's farm. Posted inside your tool cupboard's range for a daily wage, it harvests ripe plants into your boxes, replants from your seed box, waters and fertilises the planters. Wages are paid at the Public Works office, or in scrap by command when that plugin is not installed.")]
     public class FarmHand : RustPlugin
     {
@@ -4802,7 +4802,7 @@ namespace Oxide.Plugins
             liveHand.Corners.Clear();
             liveHand.CornerIndex = 0;
             var npc = liveHand.Npc;
-            if (npc == null || npc.IsDestroyed || ConVar.AI.useUnityNavmesh) return false;
+            if (npc == null || npc.IsDestroyed) return false;
             try
             {
                 goal = GroundSnap(goal);
@@ -4832,7 +4832,6 @@ namespace Oxide.Plugins
         private void MarkDoors(LiveHand liveHand, BuildingPrivlidge cupboard)
         {
             liveHand.Doors.Clear();
-            if (ConVar.AI.useUnityNavmesh) return;
             var doors = new List<Door>();
             Vis.Entities(liveHand.Home, FarmRadius + 10f, doors);
             var seen = new HashSet<ulong>();

@@ -4,6 +4,15 @@ All notable changes to the Farm Hand plugin.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.22.2] — 2026-12-04
+
+For the December 2026 Rust update, which 0.22.1 no longer compiled against.
+
+### Fixed
+- The game dropped its old Unity navmesh and the server setting that chose it; the plugin
+  still read that setting and failed to load. The farm hand has only ever walked on the
+  game's current navmesh, so nothing about its work changes.
+
 ## [0.22.1] â€” 2026-11-09
 
 For the November 2026 Rust update, which 0.22.0 no longer compiled against.
